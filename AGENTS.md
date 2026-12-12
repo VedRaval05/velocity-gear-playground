@@ -28,3 +28,13 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Catalog seed lives in `src/data/products.ts`; pages read products from the zustand store (`src/store/useStore.ts`), never from the seed, so admin edits show everywhere.
+- The store uses `persist` with `skipHydration`; `__root.tsx` rehydrates it in an effect. Why: SSR and first client render must match. Bump `version` when the persisted shape changes.
+- Three.js code lives in `src/features/*/…Scene.tsx`, loaded with `React.lazy` behind `<ClientOnly>` and `SceneBoundary`. Why: SSR must not evaluate WebGL code and a WebGL failure must show the fallback, not a blank page.
+- 3D models are procedural (no remote GLB/HDR fetches). Why: the stage must render offline and never hang in Suspense.
+- Scroll-linked 3D: GSAP ScrollTrigger tweens the plain `stage` object (`src/features/home/stage.ts`); the scene reads it in `useFrame`. No React state per frame.
+- Lenis + ScrollTrigger are wired once in `src/components/layout/SmoothScroll.tsx`.
+- Colors come from tokens in `src/styles.css` (`cyan`, `coral`, `volt`, `purple`, `glass`, `bg-energy`, `text-energy`); no raw color utilities in components. Hex literals are allowed only in Three.js materials and product color swatches.

@@ -1,0 +1,496 @@
+export type Category = "shoes" | "accessories" | "gear";
+export type Accent = "cyan" | "coral" | "volt" | "purple";
+
+export interface ProductColor {
+  name: string;
+  hex: string;
+}
+
+export interface Product {
+  id: string;
+  name: string;
+  brand: string;
+  category: Category;
+  sport: string;
+  price: number;
+  compareAtPrice?: number;
+  rating: number;
+  reviews: number;
+  stock: number;
+  /** 0-100, used for "sort by popularity". */
+  popularity: number;
+  weight: string;
+  material: string;
+  description: string;
+  features: string[];
+  colors: ProductColor[];
+  sizes: string[];
+  images: string[];
+  accent: Accent;
+  featured?: boolean;
+}
+
+export const CATEGORIES: { id: Category; label: string; tagline: string }[] = [
+  { id: "shoes", label: "Sports Shoes", tagline: "Run, cut, jump. Built for speed." },
+  { id: "accessories", label: "Sports Accessories", tagline: "Track it, hear it, carry it." },
+  { id: "gear", label: "Sports Gear", tagline: "Equipment that keeps up." },
+];
+
+/** Unsplash photo by id, cropped square-friendly at a chosen width. */
+export const photo = (id: string, w = 1200) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const SHOE_SIZES = ["US 7", "US 8", "US 9", "US 10", "US 11", "US 12"];
+const ONE_SIZE = ["One Size"];
+
+export const PRODUCTS: Product[] = [
+  {
+    id: "nike-air-zoom-pegasus-41",
+    name: "Nike Air Zoom Pegasus 41",
+    brand: "Nike",
+    category: "shoes",
+    sport: "Road Running",
+    price: 140,
+    rating: 4.7,
+    reviews: 2184,
+    stock: 42,
+    popularity: 98,
+    weight: "281 g",
+    material: "Engineered mesh, ReactX foam",
+    description:
+      "The everyday workhorse, now with ReactX foam and dual Air Zoom units for a springy, energized ride on every run.",
+    features: ["ReactX foam midsole", "Forefoot + heel Air Zoom", "Engineered mesh upper", "10 mm drop"],
+    colors: [
+      { name: "Volt", hex: "#D7FF3A" },
+      { name: "Black/White", hex: "#111111" },
+      { name: "University Red", hex: "#D1122B" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1606107557195-0e29a4b5b4aa"), photo("1542291026-7eec264c27ff"), photo("1600185365483-26d7a4cc7519")],
+    accent: "volt",
+    featured: true,
+  },
+  {
+    id: "adidas-ultraboost-light",
+    name: "Adidas Ultraboost Light",
+    brand: "Adidas",
+    category: "shoes",
+    sport: "Road Running",
+    price: 190,
+    compareAtPrice: 210,
+    rating: 4.6,
+    reviews: 1642,
+    stock: 28,
+    popularity: 93,
+    weight: "299 g",
+    material: "Primeknit+, Light BOOST",
+    description:
+      "The lightest Ultraboost ever made. Light BOOST delivers epic energy return with 30% less weight than before.",
+    features: ["Light BOOST midsole", "Primeknit+ FORGED upper", "Continental rubber outsole", "Linear Energy Push"],
+    colors: [
+      { name: "Core Black", hex: "#16171A" },
+      { name: "Cloud White", hex: "#F4F4F0" },
+      { name: "Lucid Blue", hex: "#2B50E0" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1491553895911-0055eca6402d"), photo("1595950653106-6c9ebd614d3a"), photo("1460353581641-37baddab0fa2")],
+    accent: "cyan",
+    featured: true,
+  },
+  {
+    id: "hoka-clifton-9",
+    name: "Hoka Clifton 9",
+    brand: "Hoka",
+    category: "shoes",
+    sport: "Road Running",
+    price: 145,
+    rating: 4.8,
+    reviews: 3310,
+    stock: 35,
+    popularity: 95,
+    weight: "248 g",
+    material: "Engineered knit, CMEVA foam",
+    description:
+      "Lighter and more cushioned than ever. A plush, balanced daily trainer with Hoka's signature early-stage Meta-Rocker.",
+    features: ["Compression-molded EVA", "Early-stage Meta-Rocker", "Gusseted tongue", "5 mm drop"],
+    colors: [
+      { name: "Cerise/Cloudless", hex: "#F0507B" },
+      { name: "Airy Blue", hex: "#9CD2EB" },
+      { name: "Black", hex: "#141414" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1560769629-975ec94e6a86"), photo("1551107696-a4b0c5a0d9a2"), photo("1608231387042-66d1773070a5")],
+    accent: "coral",
+    featured: true,
+  },
+  {
+    id: "under-armour-curry-11",
+    name: "Under Armour Curry 11",
+    brand: "Under Armour",
+    category: "shoes",
+    sport: "Basketball",
+    price: 160,
+    rating: 4.6,
+    reviews: 874,
+    stock: 19,
+    popularity: 88,
+    weight: "354 g",
+    material: "UA Warp 2.0, UA Flow foam",
+    description:
+      "Stephen Curry's signature shoe. Rubberless UA Flow cushioning grips the hardwood for the quickest cuts in the game.",
+    features: ["UA Flow rubberless outsole", "UA Warp 2.0 upper", "Dual-density sockliner", "Low-top freedom"],
+    colors: [
+      { name: "Dub Nation Red", hex: "#D81E2C" },
+      { name: "Future Curry", hex: "#7A4DE0" },
+      { name: "Black/Gold", hex: "#1A1A1A" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1575537302964-96cd47c06b1b"), photo("1552346154-21d32810aba3"), photo("1556906781-9a412961c28c")],
+    accent: "coral",
+  },
+  {
+    id: "new-balance-fresh-foam-x-1080v13",
+    name: "New Balance Fresh Foam X 1080v13",
+    brand: "New Balance",
+    category: "shoes",
+    sport: "Road Running",
+    price: 165,
+    rating: 4.7,
+    reviews: 1205,
+    stock: 31,
+    popularity: 86,
+    weight: "262 g",
+    material: "Engineered mesh, Fresh Foam X",
+    description:
+      "The pinnacle of plush. A softer Fresh Foam X midsole with a rocker profile that rolls you smoothly from heel to toe.",
+    features: ["Fresh Foam X midsole", "Breathable engineered mesh", "Rocker geometry", "6 mm drop"],
+    colors: [
+      { name: "Olive", hex: "#6B6B45" },
+      { name: "Pink Haze", hex: "#F3A9B9" },
+      { name: "Sea Salt", hex: "#EDE8DC" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1539185441755-769473a23570"), photo("1551107696-a4b0c5a0d9a2"), photo("1549298916-b41d501d3772")],
+    accent: "purple",
+  },
+  {
+    id: "nike-air-max-90",
+    name: "Nike Air Max 90",
+    brand: "Nike",
+    category: "shoes",
+    sport: "Lifestyle / Training",
+    price: 130,
+    rating: 4.8,
+    reviews: 5120,
+    stock: 54,
+    popularity: 91,
+    weight: "365 g",
+    material: "Leather, mesh, Max Air unit",
+    description:
+      "An icon since 1990. Visible Max Air cushioning, a waffle outsole and stitched overlays that never go out of style.",
+    features: ["Visible Max Air unit", "Rubber waffle outsole", "Padded collar", "Stitched overlays"],
+    colors: [
+      { name: "Hyper Royal", hex: "#3B3BE0" },
+      { name: "Infrared", hex: "#FF4B3A" },
+      { name: "Triple White", hex: "#FAFAFA" },
+    ],
+    sizes: SHOE_SIZES,
+    images: [photo("1515955656352-a1fa3ffcd111"), photo("1600185365483-26d7a4cc7519"), photo("1460353581641-37baddab0fa2")],
+    accent: "purple",
+    featured: true,
+  },
+  {
+    id: "wilson-evolution-basketball",
+    name: "Wilson Evolution Game Basketball",
+    brand: "Wilson",
+    category: "gear",
+    sport: "Basketball",
+    price: 79.95,
+    rating: 4.9,
+    reviews: 14230,
+    stock: 60,
+    popularity: 96,
+    weight: "624 g",
+    material: "Microfiber composite leather",
+    description:
+      "The number one indoor game ball in America. Cushion Core carcass and a soft microfiber cover for unmatched feel.",
+    features: ["Cushion Core technology", "Laid-in composite channels", "Size 7 (29.5 in)", "Indoor use"],
+    colors: [
+      { name: "Game Orange", hex: "#C8642A" },
+      { name: "Black Edition", hex: "#1B1B1B" },
+    ],
+    sizes: ["Size 6 (28.5 in)", "Size 7 (29.5 in)"],
+    images: [photo("1546519638-68e109498ffc"), photo("1519861531473-9200262188bf")],
+    accent: "coral",
+    featured: true,
+  },
+  {
+    id: "adidas-al-rihla-pro",
+    name: "Adidas Al Rihla Pro Soccer Ball",
+    brand: "Adidas",
+    category: "gear",
+    sport: "Soccer",
+    price: 165,
+    compareAtPrice: 180,
+    rating: 4.7,
+    reviews: 962,
+    stock: 22,
+    popularity: 84,
+    weight: "430 g",
+    material: "Polyurethane, Speedshell skin",
+    description:
+      "The official match ball of the 2022 World Cup. A 20-panel Speedshell and CTR-Core keep it fast and true in flight.",
+    features: ["FIFA Quality Pro certified", "Thermally bonded seamless", "CTR-Core", "Size 5"],
+    colors: [
+      { name: "White/Pantone", hex: "#F5F5F5" },
+      { name: "Solar Blue", hex: "#2468E8" },
+    ],
+    sizes: ["Size 5"],
+    images: [photo("1614632537190-23e4146777db"), photo("1579952363873-27f3bade9f55")],
+    accent: "cyan",
+  },
+  {
+    id: "yonex-astrox-99",
+    name: "Yonex Astrox 99 Pro Badminton Racket",
+    brand: "Yonex",
+    category: "gear",
+    sport: "Badminton",
+    price: 239,
+    rating: 4.8,
+    reviews: 418,
+    stock: 14,
+    popularity: 79,
+    weight: "83 g (4U)",
+    material: "HM Graphite, Namd, Tungsten",
+    description:
+      "Head-heavy power for steep, relentless smashes. Rotational Generator System and Namd graphite flex and snap back fast.",
+    features: ["Rotational Generator System", "Power-Assist Bumper", "Stiff flex", "Up to 28 lbs tension"],
+    colors: [
+      { name: "Cherry Sunburst", hex: "#E0352B" },
+      { name: "White Tiger", hex: "#F2F2F2" },
+    ],
+    sizes: ["4U G5", "3U G5"],
+    images: [photo("1613918431703-aa50889e3be9"), photo("1626224583764-f87db24ac4ea")],
+    accent: "coral",
+  },
+  {
+    id: "babolat-pure-aero",
+    name: "Babolat Pure Aero Tennis Racket",
+    brand: "Babolat",
+    category: "gear",
+    sport: "Tennis",
+    price: 269,
+    rating: 4.7,
+    reviews: 655,
+    stock: 17,
+    popularity: 77,
+    weight: "300 g (unstrung)",
+    material: "Graphite, NF²-Tech flax",
+    description:
+      "Built for heavy topspin. An aerodynamic frame and open string pattern help you whip the ball with spin and control.",
+    features: ["Aeromodular 3 frame", "FSI Spin string pattern", "100 sq in head", "16x19 pattern"],
+    colors: [{ name: "Yellow/Black", hex: "#F2D21B" }],
+    sizes: ["Grip 2", "Grip 3", "Grip 4"],
+    images: [photo("1617883861744-13b534e3b928")],
+    accent: "volt",
+  },
+  {
+    id: "bowflex-selecttech-552",
+    name: "Bowflex SelectTech 552 Dumbbells",
+    brand: "Bowflex",
+    category: "gear",
+    sport: "Strength Training",
+    price: 429,
+    compareAtPrice: 549,
+    rating: 4.8,
+    reviews: 21870,
+    stock: 9,
+    popularity: 90,
+    weight: "2.3–23.8 kg each",
+    material: "Steel plates, molded nylon",
+    description:
+      "Fifteen sets of weights in one. Turn the dial to go from 5 to 52.5 lbs and replace an entire rack of dumbbells.",
+    features: ["Adjusts 5–52.5 lbs", "15 weight settings", "Dial selection system", "Sold as a pair"],
+    colors: [{ name: "Black/Red", hex: "#1C1C1C" }],
+    sizes: ["Pair"],
+    images: [photo("1638536532686-d610adfc8e5c"), photo("1583454110551-21f2fa2afe61"), photo("1576678927484-cc907957088c")],
+    accent: "purple",
+    featured: true,
+  },
+  {
+    id: "manduka-pro-yoga-mat",
+    name: "Manduka PRO Yoga Mat 6mm",
+    brand: "Manduka",
+    category: "gear",
+    sport: "Yoga",
+    price: 138,
+    rating: 4.7,
+    reviews: 6240,
+    stock: 38,
+    popularity: 82,
+    weight: "3.4 kg",
+    material: "Closed-cell PVC, OEKO-TEX certified",
+    description:
+      "The mat teachers swear by. Ultra-dense 6 mm cushioning, a lifetime guarantee and a surface that improves with use.",
+    features: ["6 mm ultra-dense cushion", "Closed-cell surface", "Lifetime guarantee", "180 cm length"],
+    colors: [
+      { name: "Black Sage", hex: "#3F5449" },
+      { name: "Midnight", hex: "#232A47" },
+      { name: "Indulge", hex: "#8A3C8F" },
+    ],
+    sizes: ["Standard 180 cm", "Long 215 cm"],
+    images: [photo("1601925260368-ae2f83cf8b7f"), photo("1592432678016-e910b452f9a2"), photo("1518611012118-696072aa579a")],
+    accent: "cyan",
+  },
+  {
+    id: "garmin-forerunner-265",
+    name: "Garmin Forerunner 265 Smartwatch",
+    brand: "Garmin",
+    category: "accessories",
+    sport: "Running / Multisport",
+    price: 449.99,
+    rating: 4.8,
+    reviews: 3975,
+    stock: 26,
+    popularity: 97,
+    weight: "47 g",
+    material: "Fiber-reinforced polymer, Gorilla Glass 3",
+    description:
+      "A brilliant AMOLED running watch with training readiness, daily suggested workouts and up to 13 days of battery.",
+    features: ["1.3 in AMOLED touchscreen", "Multi-band GPS", "Training Readiness score", "13-day battery"],
+    colors: [
+      { name: "Black", hex: "#16181D" },
+      { name: "Aqua", hex: "#5FD6D0" },
+      { name: "Whitestone", hex: "#EDEBE6" },
+    ],
+    sizes: ["42 mm", "46 mm"],
+    images: [photo("1508685096489-7aacd43bd3b1"), photo("1434494878577-86c23bcb06b9"), photo("1579586337278-3befd40fd17a")],
+    accent: "cyan",
+    featured: true,
+  },
+  {
+    id: "bose-sport-earbuds",
+    name: "Bose Sport Earbuds",
+    brand: "Bose",
+    category: "accessories",
+    sport: "Training / Running",
+    price: 149,
+    compareAtPrice: 179,
+    rating: 4.4,
+    reviews: 18640,
+    stock: 47,
+    popularity: 89,
+    weight: "6.8 g per bud",
+    material: "Silicone StayHear Max tips, IPX4",
+    description:
+      "Truly wireless earbuds engineered for workouts. Lifelike sound, a secure fit that stays put and sweat resistance.",
+    features: ["IPX4 sweat resistant", "StayHear Max tips", "5 h battery + case", "Bluetooth 5.1"],
+    colors: [
+      { name: "Triple Black", hex: "#121212" },
+      { name: "Baltic Blue", hex: "#2C4A7C" },
+      { name: "Glacier White", hex: "#F0F2F4" },
+    ],
+    sizes: ONE_SIZE,
+    images: [photo("1606220588913-b3aacb4d2f46"), photo("1590658268037-6bf12165a8df")],
+    accent: "purple",
+  },
+  {
+    id: "theragun-prime",
+    name: "Theragun Prime Massage Gun",
+    brand: "Therabody",
+    category: "accessories",
+    sport: "Recovery",
+    price: 299,
+    rating: 4.7,
+    reviews: 9120,
+    stock: 21,
+    popularity: 85,
+    weight: "1.0 kg",
+    material: "Reinforced polymer, closed-cell foam heads",
+    description:
+      "Deep muscle treatment in a simplified design. QuietForce motor, 16 mm amplitude and five speeds to melt away tension.",
+    features: ["16 mm amplitude", "5 speeds up to 2400 PPM", "120-minute battery", "4 attachments"],
+    colors: [{ name: "Black", hex: "#141414" }],
+    sizes: ONE_SIZE,
+    images: [photo("1571019613454-1cb2f99b2d8b"), photo("1574680096145-d05b474e2155")],
+    accent: "coral",
+  },
+  {
+    id: "yeti-rambler-26oz",
+    name: "Yeti Rambler 26oz Bottle",
+    brand: "Yeti",
+    category: "accessories",
+    sport: "Hydration",
+    price: 40,
+    rating: 4.8,
+    reviews: 11350,
+    stock: 80,
+    popularity: 83,
+    weight: "590 g",
+    material: "18/8 stainless steel, double-wall vacuum",
+    description:
+      "Over-engineered hydration. Double-wall vacuum insulation keeps water ice cold through the longest training days.",
+    features: ["Double-wall vacuum insulation", "Chug Cap", "Dishwasher safe", "769 ml capacity"],
+    colors: [
+      { name: "Camp Green", hex: "#5C7A5E" },
+      { name: "Navy", hex: "#1F2B45" },
+      { name: "Rescue Red", hex: "#D8352B" },
+    ],
+    sizes: ["26 oz"],
+    images: [photo("1602143407151-7111542de6e8"), photo("1523362628745-0c100150b504")],
+    accent: "cyan",
+  },
+  {
+    id: "nike-elite-crew-socks",
+    name: "Nike Elite Crew Basketball Socks",
+    brand: "Nike",
+    category: "accessories",
+    sport: "Basketball",
+    price: 16,
+    rating: 4.8,
+    reviews: 27400,
+    stock: 120,
+    popularity: 80,
+    weight: "68 g",
+    material: "Dri-FIT polyester, nylon, spandex",
+    description:
+      "Zoned cushioning where you land hardest and a snug arch band that keeps everything locked in for four quarters.",
+    features: ["Dri-FIT sweat-wicking", "Zonal cushioning", "Arch support band", "Left/right specific fit"],
+    colors: [
+      { name: "White/Black", hex: "#FAFAFA" },
+      { name: "Black/White", hex: "#101010" },
+      { name: "University Red", hex: "#D1122B" },
+    ],
+    sizes: ["S", "M", "L", "XL"],
+    images: [photo("1586350977771-b3b0abd50c82")],
+    accent: "volt",
+  },
+  {
+    id: "oakley-radar-ev-path",
+    name: "Oakley Radar EV Path Sunglasses",
+    brand: "Oakley",
+    category: "accessories",
+    sport: "Cycling / Running",
+    price: 224,
+    rating: 4.7,
+    reviews: 4480,
+    stock: 33,
+    popularity: 81,
+    weight: "28 g",
+    material: "O Matter frame, Prizm Plutonite lens",
+    description:
+      "A taller lens for an extended upper field of view. Prizm optics sharpen contrast so you read the road sooner.",
+    features: ["Prizm lens technology", "Unobtainium grip", "100% UV protection", "Extended field of view"],
+    colors: [
+      { name: "Polished Black / Prizm Road", hex: "#18181B" },
+      { name: "Matte White / Prizm Sapphire", hex: "#F3F4F6" },
+    ],
+    sizes: ONE_SIZE,
+    images: [photo("1572635196237-14b3f281503f"), photo("1511499767150-a48a237f0083")],
+    accent: "volt",
+    featured: true,
+  },
+];
+
+export const formatPrice = (value: number) =>
+  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(value);
