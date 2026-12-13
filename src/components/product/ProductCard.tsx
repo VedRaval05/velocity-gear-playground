@@ -14,7 +14,15 @@ const ACCENT: Record<Accent, { text: string; bg: string }> = {
 const roundButton =
   "glass grid size-10 place-items-center rounded-full transition-colors hover:bg-foreground/20";
 
-export function ProductCard({ product, className = "" }: { product: Product; className?: string }) {
+interface ProductCardProps {
+  product: Product;
+  className?: string;
+  /** "list" lays the card out as a wide row with the description. */
+  layout?: "grid" | "list";
+}
+
+export function ProductCard({ product, className = "", layout = "grid" }: ProductCardProps) {
+  const row = layout === "list";
   const wished = useStore((s) => s.wishlist.includes(product.id));
   const compared = useStore((s) => s.compare.includes(product.id));
   const addToCart = useStore((s) => s.addToCart);
@@ -27,9 +35,11 @@ export function ProductCard({ product, className = "" }: { product: Product; cla
     <motion.article
       whileHover={{ y: -6 }}
       transition={{ type: "spring", stiffness: 300, damping: 22 }}
-      className={`glass group relative flex flex-col overflow-hidden rounded-3xl ${className}`}
+      className={`glass group relative flex overflow-hidden rounded-3xl ${row ? "flex-row" : "flex-col"} ${className}`}
     >
-      <div className="relative aspect-square overflow-hidden">
+      <div
+        className={`relative overflow-hidden ${row ? "w-32 shrink-0 sm:w-56" : "aspect-square"}`}
+      >
         <img
           src={product.images[0]}
           alt={product.name}
@@ -38,7 +48,9 @@ export function ProductCard({ product, className = "" }: { product: Product; cla
           height={600}
           className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <div className={`absolute inset-x-0 bottom-0 h-1 ${accent.bg}`} />
+        <div
+          className={`absolute ${row ? "inset-y-0 right-0 w-1" : "inset-x-0 bottom-0 h-1"} ${accent.bg}`}
+        />
         {product.compareAtPrice ? (
           <span className="absolute top-3 left-3 rounded-full bg-coral px-2.5 py-1 text-xs font-extrabold text-primary-foreground">
             Sale
@@ -48,7 +60,9 @@ export function ProductCard({ product, className = "" }: { product: Product; cla
           <button
             type="button"
             aria-pressed={wished}
-            aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+            aria-label={
+              wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`
+            }
             onClick={() => {
               toggleWishlist(product.id);
               toast(wished ? "Removed from wishlist" : "Saved to wishlist");
@@ -60,7 +74,9 @@ export function ProductCard({ product, className = "" }: { product: Product; cla
           <button
             type="button"
             aria-pressed={compared}
-            aria-label={compared ? `Remove ${product.name} from compare` : `Add ${product.name} to compare`}
+            aria-label={
+              compared ? `Remove ${product.name} from compare` : `Add ${product.name} to compare`
+            }
             onClick={() => {
               const ok = toggleCompare(product.id);
               if (!ok) toast.error(`You can compare up to ${MAX_COMPARE} products`);
@@ -73,16 +89,27 @@ export function ProductCard({ product, className = "" }: { product: Product; cla
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col p-4">
+      <div className={`flex min-w-0 flex-1 flex-col p-4 ${row ? "sm:p-6" : ""}`}>
         <div className="flex items-center justify-between gap-2 text-xs">
-          <span className={`font-bold tracking-widest uppercase ${accent.text}`}>{product.brand}</span>
+          <span className={`font-bold tracking-widest uppercase ${accent.text}`}>
+            {product.brand}
+          </span>
           <span className="flex items-center gap-1 text-muted-foreground">
             <Star className="size-3.5 text-volt" fill="currentColor" /> {product.rating.toFixed(1)}
           </span>
         </div>
-        <h3 className="mt-1.5 line-clamp-2 min-h-12 leading-snug font-bold">{product.name}</h3>
+        <h3
+          className={`mt-1.5 line-clamp-2 leading-snug font-bold ${row ? "sm:text-xl" : "min-h-12"}`}
+        >
+          {product.name}
+        </h3>
         <p className="text-xs text-muted-foreground">{product.sport}</p>
-        <div className="mt-auto flex items-end justify-between gap-2 pt-4">
+        {row ? (
+          <p className="mt-3 hidden text-sm text-muted-foreground sm:line-clamp-2">
+            {product.description}
+          </p>
+        ) : null}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-4">
           <p className="font-display text-3xl leading-none font-extrabold italic">
             {formatPrice(product.price)}
             {product.compareAtPrice ? (

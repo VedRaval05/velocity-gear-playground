@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Step 1: structure, product catalog, saved store state, 3D scroll home page, floating nav
-- [ ] Step 2: full Shop page (brand / price slider / rating filters, sort, search, grid-list toggle)
+- [x] Step 2: full Shop page (brand / price slider / rating filters, sort, search, grid-list toggle)
 - [ ] Step 3: Product details page (gallery + 3D inspect, size/color, specs, reviews, related gear)
 - [ ] Step 4: Wishlist & Compare tabs with full comparison matrix
 - [ ] Step 5: Cart drawer, promo code SPORT20, tax, multi-step checkout + confirmation
