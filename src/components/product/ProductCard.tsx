@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import { motion } from "framer-motion";
 import { Heart, Scale, ShoppingBag, Star } from "lucide-react";
 import { toast } from "sonner";
@@ -40,14 +41,16 @@ export function ProductCard({ product, className = "", layout = "grid" }: Produc
       <div
         className={`relative overflow-hidden ${row ? "w-32 shrink-0 sm:w-56" : "aspect-square"}`}
       >
-        <img
-          src={product.images[0]}
-          alt={product.name}
-          loading="lazy"
-          width={600}
-          height={600}
-          className={`size-full object-cover transition-transform duration-500 group-hover:scale-110 ${row ? "absolute inset-0" : ""}`}
-        />
+        <Link to="/product/$id" params={{ id: product.id }} className="absolute inset-0">
+          <img
+            src={product.images[0]}
+            alt={product.name}
+            loading="lazy"
+            width={600}
+            height={600}
+            className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+          />
+        </Link>
         <div
           className={`absolute ${row ? "inset-y-0 right-0 w-1" : "inset-x-0 bottom-0 h-1"} ${accent.bg}`}
         />
@@ -101,7 +104,13 @@ export function ProductCard({ product, className = "", layout = "grid" }: Produc
         <h3
           className={`mt-1.5 line-clamp-2 leading-snug font-bold ${row ? "sm:text-xl" : "min-h-12"}`}
         >
-          {product.name}
+          <Link
+            to="/product/$id"
+            params={{ id: product.id }}
+            className="transition-colors hover:text-cyan"
+          >
+            {product.name}
+          </Link>
         </h3>
         <p className="text-xs text-muted-foreground">{product.sport}</p>
         {row ? (

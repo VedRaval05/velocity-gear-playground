@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
 import { PRODUCTS, type Product } from "@/data/products";
@@ -131,3 +132,13 @@ export const useStore = create<StoreState>()(
 
 export const selectCartCount = (state: StoreState) =>
   state.cart.reduce((total, item) => total + item.quantity, 0);
+
+/** True once the saved browser state has been loaded; until then the store holds the seed. */
+export function useStoreHydrated() {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => {
+    setHydrated(useStore.persist.hasHydrated());
+    return useStore.persist.onFinishHydration(() => setHydrated(true));
+  }, []);
+  return hydrated;
+}

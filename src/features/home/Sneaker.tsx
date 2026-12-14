@@ -167,12 +167,12 @@ const LACES: [number, number, number][] = [
 ];
 
 /** Procedural running shoe: no downloads, so it can never fail to load. */
-export function Sneaker() {
+export function Sneaker({ upper = "#00bfa8" }: { upper?: string }) {
   const g = useSneakerGeometry();
   return (
     <group position={[0, -0.85, 0]}>
       <mesh geometry={g.upper}>
-        <meshStandardMaterial color="#00bfa8" roughness={0.7} />
+        <meshStandardMaterial color={upper} roughness={0.7} />
       </mesh>
       <mesh geometry={g.toeCap}>
         <meshPhysicalMaterial color="#9B5DE5" roughness={0.35} clearcoat={0.6} />
