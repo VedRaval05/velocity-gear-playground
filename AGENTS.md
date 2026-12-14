@@ -38,3 +38,5 @@ use the editor.
 - Scroll-linked 3D: GSAP ScrollTrigger tweens the plain `stage` object (`src/features/home/stage.ts`); the scene reads it in `useFrame`. No React state per frame.
 - Lenis + ScrollTrigger are wired once in `src/components/layout/SmoothScroll.tsx`.
 - Colors come from tokens in `src/styles.css` (`cyan`, `coral`, `volt`, `purple`, `glass`, `bg-energy`, `text-energy`); no raw color utilities in components. Hex literals are allowed only in Three.js materials and product color swatches.
+- Shop filters, sort, search text and grid/list view live in the URL; `parseShopSearch` in `src/features/shop/filter.ts` is the route's `validateSearch` and drops unset/default keys, and all filtering/sorting goes through `filterProducts` there. Why: shareable links, and one tested place for the rules.
+- Widgets that measure the DOM on mount (e.g. the Radix price slider) render inside `<ClientOnly>` with a same-size fallback. Why: avoids hydration mismatches.

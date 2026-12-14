@@ -46,7 +46,7 @@ export function ProductCard({ product, className = "", layout = "grid" }: Produc
           loading="lazy"
           width={600}
           height={600}
-          className="size-full object-cover transition-transform duration-500 group-hover:scale-110"
+          className={`size-full object-cover transition-transform duration-500 group-hover:scale-110 ${row ? "absolute inset-0" : ""}`}
         />
         <div
           className={`absolute ${row ? "inset-y-0 right-0 w-1" : "inset-x-0 bottom-0 h-1"} ${accent.bg}`}
